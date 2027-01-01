@@ -77,12 +77,21 @@ public class MainActivity extends Activity {
             label.setGravity(Gravity.CENTER);
             item.addView(icon);
             item.addView(label);
+            icon.setClickable(false); label.setClickable(false);
+            item.setClickable(true);
             item.setOnClickListener(v -> select(idx, true));
             items[i] = item; iconViews[i] = icon; labelViews[i] = label;
             row.addView(item);
         }
         setContentView(root);
         root.post(() -> select(0, false));
+        if (getIntent() != null && getIntent().getBooleanExtra("demo", false)) {
+            android.os.Handler h = new android.os.Handler(getMainLooper());
+            for (int i = 1; i <= 4; i++) {
+                final int idx = i % 4;
+                h.postDelayed(() -> select(idx, true), 2500L * i);
+            }
+        }
     }
 
     private void select(int idx, boolean animate) {
