@@ -37,8 +37,8 @@ jobs:
           profile: pixel_6
           script: |
             adb install build/hello-world.apk
-            adb shell am start -n com.kris.helloworld/.MainActivity
-            sleep 10
+            adb shell am start -n com.kris.helloworld/.MainActivity --ez demo true
+            sleep 4
             adb shell screenrecord --time-limit 16 /sdcard/demo.mp4 &
             sleep 2
             adb shell input tap 405 2110
