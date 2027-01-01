@@ -6,7 +6,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build APK
         run: |
           set -e
@@ -27,7 +27,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Run on emulator and screenshot
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
           api-level: 34
           target: default
@@ -39,7 +39,7 @@ jobs:
             sleep 5
             adb exec-out screencap -p > screenshot.png
             adb shell dumpsys window windows | grep -i mCurrentFocus || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: emulator-screenshot
           path: |
