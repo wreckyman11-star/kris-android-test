@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
             android.os.Handler h = new android.os.Handler(getMainLooper());
             for (int i = 1; i <= 4; i++) {
                 final int idx = i % 4;
-                h.postDelayed(() -> select(idx, true), 2500L * i);
+                h.postDelayed(() -> select(idx, true), 6000L + 2500L * i);
             }
         }
     }
