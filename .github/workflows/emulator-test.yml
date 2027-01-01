@@ -41,13 +41,13 @@ jobs:
             sleep 10
             adb shell screenrecord --time-limit 16 /sdcard/demo.mp4 &
             sleep 2
-            adb shell input tap 405 2220
+            adb shell input tap 405 2110
             sleep 3
-            adb shell input tap 675 2220
+            adb shell input tap 675 2110
             sleep 3
-            adb shell input tap 945 2220
+            adb shell input tap 945 2110
             sleep 3
-            adb shell input tap 135 2220
+            adb shell input tap 135 2110
             sleep 2
             adb exec-out screencap -p > screenshot.png
             sleep 6
